@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="header-top">
+        <img src="logo_storage_extension.png" alt="DahenaCode logo" class="logo" />
+        <h1 class="title">DahenaCode Storage Manager</h1>
+      </div>
+      <div id="status" class="status" aria-live="polite"></div>
+      <div class="credit">Desarrollado por <a href="https://dahenacode.com" target="_blank" class="credit-link">Herrera Edgar</a></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Storage">
+      <button id="tab-local" class="tab active" role="tab" aria-selected="true" aria-controls="panel-local" type="button">LocalStorage</button>
+      <button id="tab-session" class="tab" role="tab" aria-selected="false" aria-controls="panel-session" type="button">SessionStorage</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="filter" class="input" type="text" placeholder="🔍 Buscar por key o value..." autocomplete="off" />
+      <button id="btn-refresh" class="btn btn-refresh" type="button">Cargar</button>
+    </div>
+
+    <div class="panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local">
+      <div id="summary-local" class="summary"></div>
+      <div class="tableWrap">
+        <table class="table" aria-label="LocalStorage preview">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-local"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="btn-copy-local" class="btn btn-primary" type="button" disabled>Copiar JSON</button>
+        <button id="btn-paste-local" class="btn btn-secondary" type="button">Pegar JSON</button>
+        <button id="btn-clear-local" class="btn btn-danger-outline" type="button" disabled>Limpiar todo</button>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="panel-session" role="tabpanel" aria-labelledby="tab-session">
+      <div id="summary-session" class="summary"></div>
+      <div class="tableWrap">
+        <table class="table" aria-label="SessionStorage preview">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-session"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button id="btn-copy-session" class="btn btn-primary" type="button" disabled>Copiar JSON</button>
+        <button id="btn-paste-session" class="btn btn-secondary" type="button">Pegar JSON</button>
+        <button id="btn-clear-session" class="btn btn-danger-outline" type="button" disabled>Limpiar todo</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
